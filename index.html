@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MowChii Premium</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/feather-icons"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:
+linear-gradient(180deg,#fff,#fff5f8,#ffeef5,#fff);
+overflow-x:hidden;
+color:#444;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:999;
+padding:15px 0;
+backdrop-filter:blur(18px);
+background:rgba(255,255,255,0.7);
+border-bottom:1px solid rgba(255,182,193,0.2);
+}
+
+.nav-container{
+width:95%;
+margin:auto;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:40px;
+}
+
+/* LOGO */
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+min-width:max-content;
+}
+
+.logo img{
+width:55px;
+height:55px;
+object-fit:cover;
+border-radius:50%;
+box-shadow:0 10px 25px rgba(255,182,193,0.3);
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-6px);}
+100%{transform:translateY(0);}
+}
+
+.logo h1{
+font-size:28px;
+font-weight:800;
+background:linear-gradient(to right,#ff7eb3,#ff4f81);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* MENU */
+
+.menu-scroll{
+display:flex;
+overflow-x:auto;
+gap:25px;
+width:100%;
+padding-bottom:50px;
+justify-content:center;
+align-items:center;
+}
+
+.menu-scroll::-webkit-scrollbar{
+display:none;
+}
+
+.menu-scroll a{
+text-decoration:none;
+color:#ff4f81;
+display:flex;
+flex-direction:column;
+align-items:center;
+font-size:12px;
+font-weight:600;
+min-width:70px;
+transition:0.3s;
+position:relative;
+}
+
+.menu-scroll a:hover{
+transform:translateY(-4px);
+}
+
+.menu-scroll i{
+width:22px;
+height:22px;
+margin-bottom:4px;
+}
+
+.cart-count{
+position:absolute;
+top:-4px;
+right:10px;
+width:18px;
+height:18px;
+border-radius:50%;
+background:#ff4f81;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:10px;
+}
+
+/* HERO */
+
+.hero{
+padding-top:180px;
+padding-bottom:100px;
+text-align:center;
+position:relative;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+width:350px;
+height:350px;
+background:#ffd6e7;
+filter:blur(120px);
+border-radius:50%;
+top:0;
+left:-100px;
+z-index:-1;
+}
+
+.hero::after{
+content:'';
+position:absolute;
+width:300px;
+height:300px;
+background:#ffe6ef;
+filter:blur(120px);
+border-radius:50%;
+right:-100px;
+bottom:0;
+z-index:-1;
+}
+
+.hero-logo{
+width:150px;
+height:150px;
+object-fit:cover;
+border-radius:50%;
+margin-bottom:25px;
+box-shadow:0 20px 40px rgba(255,182,193,0.4);
+animation:float 3s ease-in-out infinite;
+}
+
+.hero h2{
+font-size:65px;
+font-weight:800;
+line-height:1.1;
+margin-bottom:20px;
+background:linear-gradient(to right,#ff7eb3,#ff4f81);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+max-width:700px;
+margin:auto;
+line-height:1.8;
+color:#777;
+margin-bottom:35px;
+}
+
+/* BUTTON */
+
+.btn{
+border:none;
+padding:15px 28px;
+border-radius:18px;
+background:linear-gradient(135deg,#ff7eb3,#ff4f81);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 10px 25px rgba(255,105,180,0.25);
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+/* SECTION */
+
+section{
+padding:90px 6%;
+}
+
+.title{
+text-align:center;
+font-size:42px;
+margin-bottom:50px;
+font-weight:800;
+color:#ff4f81;
+}
+
+/* CARD */
+
+.cards{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:28px;
+}
+
+.card{
+width:280px;
+background:rgba(255,255,255,0.8);
+backdrop-filter:blur(20px);
+border-radius:30px;
+overflow:hidden;
+box-shadow:0 100px 350px rgba(255,182,193,0.18);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:300px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+}
+
+.price{
+margin:14px 0;
+font-weight:700;
+color:#ff4f81;
+}
+
+/* SLIDER */
+
+.slider-info{
+text-align:center;
+margin-bottom:18px;
+color:#999;
+font-size:14px;
+animation:geser 1.5s infinite;
+}
+
+@keyframes geser{
+0%{transform:translateX(0);}
+50%{transform:translateX(10px);}
+100%{transform:translateX(0);}
+}
+
+.slider{
+display:flex;
+overflow-x:auto;
+gap:28px;
+padding:20px 40px;
+scroll-snap-type:x mandatory;
+width:100%;
+}
+
+.slider::-webkit-scrollbar{
+height:6px;
+}
+
+.slider::-webkit-scrollbar-thumb{
+background:#ffb6c1;
+border-radius:10px;
+}
+
+.slide-card{
+flex:0 0 320px;
+background:white;
+border-radius:30px;
+overflow:hidden;
+scroll-snap-align:center;
+box-shadow:0 10px 25px rgba(255,182,193,0.18);
+}
+
+.slider{
+padding-left:40px;
+padding-right:40px;
+}
+
+.slide-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.slide-content{
+padding:20px;
+}
+
+
+
+/* RECEIPT */
+
+.receipt{
+max-width:600px;
+margin:auto;
+background:rgba(255,255,255,0.85);
+backdrop-filter:blur(20px);
+border-radius:35px;
+padding:40px;
+box-shadow:0 20px 40px rgba(255,182,193,0.2);
+border:1px solid rgba(255,255,255,0.5);
+}
+
+.receipt h3{
+text-align:center;
+font-size:30px;
+margin-bottom:30px;
+color:#ff4f81;
+}
+
+.input{
+width:100%;
+padding:16px;
+border:none;
+background:#fff1f6;
+border-radius:16px;
+margin-bottom:25px;
+outline:none;
+font-size:15px;
+}
+
+.receipt-item{
+display:flex;
+justify-content:space-between;
+margin-bottom:14px;
+font-size:15px;
+}
+
+.line{
+border-top:1px dashed #ffb6c1;
+margin:20px 0;
+}
+
+/* POPUP */
+
+.overlay{
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.3);
+top:0;
+left:0;
+opacity:0;
+pointer-events:none;
+transition:0.3s;
+z-index:9998;
+}
+
+.overlay.active{
+opacity:1;
+pointer-events:auto;
+}
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+background:white;
+padding:35px;
+width:330px;
+border-radius:35px;
+z-index:9999;
+text-align:center;
+transition:0.3s;
+box-shadow:0 20px 50px rgba(255,182,193,0.35);
+}
+
+.popup.active{
+transform:translate(-50%,-50%) scale(1);
+}
+
+.popup h2{
+color:#ff4f81;
+margin-bottom:10px;
+}
+
+.popup p{
+margin-bottom:22px;
+color:#777;
+}
+
+/* MOBILE */
+/* FOOTER */
+
+.footer{
+width:100%;
+padding:28px 20px;
+text-align:center;
+background:linear-gradient(135deg,#ff7eb3,#ff4f81);
+margin-top:80px;
+}
+
+.footer p{
+color:white;
+font-size:15px;
+font-weight:500;
+letter-spacing:1px;
+}
+
+@media(max-width:768px){
+
+.hero h2{
+font-size:45px;
+}
+
+.title{
+font-size:32px;
+}
+
+.hero-logo{
+width:120px;
+height:120px;
+}
+
+html {
+scroll-behavior:smooth;
+}
+
+section {
+animation:fade 0.6s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.card-anim{
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-6px);}
+100%{transform:translateY(0);}
+}
+
+.cards .card{
+transition:0.3s;
+}
+
+.cards .card:hover{
+transform:scale(1.03);
+}
+
+.star{
+font-size:28px;
+cursor:pointer;
+color:#ddd;
+transition:0.2s;
+}
+
+.star.active{
+color:#ff4f81;
+transform:scale(1.1);
+}
+
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- POPUP -->
+
+<div class="overlay" id="overlay"></div>
+
+<div class="popup" id="popup">
+
+<h2 id="popupTitle">Berhasil</h2>
+
+<p id="popupText">
+Produk masuk keranjang
+</p>
+
+<button class="btn" onclick="closePopup()">
+Oke
+</button>
+
+</div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="nav-container">
+
+<div class="logo">
+
+<!-- GANTI LOGO -->
+<img src="logo.jpeg">
+
+<h1>MowChii</h1>
+
+</div>
+
+<div class="menu-scroll">
+
+<a href="#home">
+<i data-feather="home"></i>
+Home
+</a>
+
+<a href="#promo">
+<i data-feather="gift"></i>
+Promo
+</a>
+
+<a href="#best">
+<i data-feather="star"></i>
+Best
+</a>
+
+<a href="#menu">
+<i data-feather="grid"></i>
+Menu
+</a>
+
+<a href="#custom">
+<i data-feather="sliders"></i>
+Custom
+</a>
+
+<a href="#cart">
+<i data-feather="shopping-cart"></i>
+Cart
+
+<div class="cart-count" id="cartCount">
+0
+</div>
+</a>
+
+<a href="#testi">
+<i data-feather="message-circle"></i>
+Testi
+</a>
+
+<a href="#qna">
+<i data-feather="help-circle"></i>
+QnA
+</a>
+
+<a href="#about">
+<i data-feather="info"></i>
+About
+</a>
+
+
+</div>
+
+</div>
+
+</div>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+<!-- GANTI LOGO -->
+<img src="logo.jpeg" class="hero-logo">
+
+<h2>
+Sweet<br>
+MowChii
+</h2>
+
+<p>
+Mochi dengan rasa lumer,
+fresh handmade setiap hari  ✨
+</p>
+
+<button class="btn" onclick="scrollMenu()">
+Lihat Menu
+</button>
+
+</section>
+
+<!-- PROMO -->
+
+<section id="promo">
+
+<h1 class="title">
+Promo Special
+</h1>
+
+<div class="cards">
+
+<div class="card">
+<div class="card-content">
+
+<h2>DISKON 10%</h2>
+
+<p>Promo Bulan Ini.</p>
+
+<br>
+
+<button class="btn" onclick="claimPromo(10)">
+Claim Promo
+</button>
+
+</div>
+</div>
+
+<div class="card">
+<div class="card-content">
+
+<h2>DISKON 20%</h2>
+
+<p>Promo Minggu Ini</p>
+
+<br>
+
+<button class="btn" onclick="claimPromo(20)">
+Claim Promo
+</button>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- BEST -->
+
+<section id="best">
+
+<h1 class="title">
+Best Seller
+</h1>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="dubai.jpeg">
+
+<div class="card-content">
+
+<h2>Dubai Chewy</h2>
+
+<div class="price">
+Rp 28.000
+</div>
+
+<button class="btn"
+onclick="addToCart('Dubai Chewy',28000)">
+Add To Cart
+</button>
+
+</div>
+</div>
+
+<div class="card">
+
+<img src="chocolava.jpeg">
+
+<div class="card-content">
+
+<h2>Choco Lava</h2>
+
+<div class="price">
+Rp 30.000
+</div>
+
+<button class="btn"
+onclick="addToCart('Choco Lava',30000)">
+Add To Cart
+</button>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- MENU -->
+
+<section id="menu">
+
+<h1 class="title">
+Mochi Menu
+</h1>
+
+<div class="slider-info">
+← Geser Menu Mochi →
+</div>
+
+<div class="slider">
+
+<div class="slide-card">
+<img src="matcha.jpeg">
+<div class="slide-content">
+<h2>Mochi Matcha</h2>
+<div class="price">Rp 13.000</div>
+<button class="btn" onclick="addToCart('Mochi Matcha',13000)">Add</button>
+</div>
+</div>
+
+<div class="slide-card">
+<img src="oreo.jpeg">
+<div class="slide-content">
+<h2>Mochi Oreo</h2>
+<div class="price">Rp 15.000</div>
+<button class="btn" onclick="addToCart('Mochi Oreo',15000)">Add</button>
+</div>
+</div>
+
+<div class="slide-card">
+<img src="taro.jpeg">
+<div class="slide-content">
+<h2>Mochi Taro</h2>
+<div class="price">Rp 14.000</div>
+<button class="btn" onclick="addToCart('Mochi Taro',14000)">Add</button>
+</div>
+</div>
+
+<div class="slide-card">
+<img src="vanilla.jpeg">
+<div class="slide-content">
+<h2>Mochi Vanilla</h2>
+<div class="price">Rp 12.000</div>
+<button class="btn" onclick="addToCart('Mochi Vanilla',12000)">Add</button>
+</div>
+</div>
+
+<div class="slide-card">
+<img src="mango.jpeg">
+<div class="slide-content">
+<h2>Mochi Mango</h2>
+<div class="price">Rp 13.000</div>
+<button class="btn" onclick="addToCart('Mochi Mango',13000)">Add</button>
+</div>
+</div>
+
+<div class="slide-card">
+<img src="cheese.jpeg">
+<div class="slide-content">
+<h2>Mochi Cheese</h2>
+<div class="price">Rp 16.000</div>
+<button class="btn" onclick="addToCart('Mochi Cheese',16000)">Add</button>
+</div>
+</div>
+
+<div class="slide-card">
+<img src="strawberry.jpeg">
+<div class="slide-content">
+<h2>Mochi Strawberry</h2>
+<div class="price">Rp 14.000</div>
+<button class="btn" onclick="addToCart('Mochi Strawberry',14000)">Add</button>
+</div>
+</div>
+
+<div class="slide-card">
+<img src="blueberry.jpeg">
+<div class="slide-content">
+<h2>Mochi Blueberry</h2>
+<div class="price">Rp 14.000</div>
+<button class="btn" onclick="addToCart('Mochi Blueberry',14000)">Add</button>
+</div>
+</div>
+
+<div class="slide-card">
+<img src="chocolava.jpeg">
+<div class="slide-content">
+<h2>Mochi Choco Lava</h2>
+<div class="price">Rp 17.000</div>
+<button class="btn" onclick="addToCart('Mochi Choco Lava',17000)">Add</button>
+</div>
+</div>
+
+<div class="slide-card">
+<img src="bananamilk.jpeg">
+<div class="slide-content">
+<h2>Mochi Banana Milk</h2>
+<div class="price">Rp 13.000</div>
+<button class="btn" onclick="addToCart('Mochi Banana Milk',13000)">Add</button>
+</div>
+</div>
+
+<div class="slide-card">
+<img src="redvelvet.jpeg">
+<div class="slide-content">
+<h2>Mochi Red Velvet</h2>
+<div class="price">Rp 16.000</div>
+<button class="btn" onclick="addToCart('Mochi Red Velvet',16000)">Add</button>
+</div>
+</div>
+
+<div class="slide-card">
+<img src="cappuccino.jpeg">
+<div class="slide-content">
+<h2>Mochi Cappuccino</h2>
+<div class="price">Rp 15.000</div>
+<button class="btn" onclick="addToCart('Mochi Cappuccino',15000)">Add</button>
+</div>
+</div>
+
+<div class="slide-card">
+<img src="caramel.jpeg">
+<div class="slide-content">
+<h2>Mochi Caramel</h2>
+<div class="price">Rp 15.000</div>
+<button class="btn" onclick="addToCart('Mochi Caramel',15000)">Add</button>
+</div>
+</div>
+
+<div class="slide-card">
+<img src="lotus.jpeg">
+<div class="slide-content">
+<h2>Mochi Lotus Biscoff</h2>
+<div class="price">Rp 18.000</div>
+<button class="btn" onclick="addToCart('Mochi Lotus Biscoff',18000)">Add</button>
+</div>
+</div>
+
+<div class="slide-card">
+<img src="durian.jpeg">
+<div class="slide-content">
+<h2>Mochi Durian</h2>
+<div class="price">Rp 17.000</div>
+<button class="btn" onclick="addToCart('Mochi Durian',17000)">Add</button>
+</div>
+</div>
+
+
+<div class="slide-card">
+<img src="nutella.jpeg">
+<div class="slide-content">
+<h2>Mochi Nutella</h2>
+<div class="price">Rp 18.000</div>
+<button class="btn" onclick="addToCart('Mochi Nutella',18000)">Add</button>
+</div>
+</div>
+
+<div class="slide-card">
+<img src="bana-choco.jpeg">
+<div class="slide-content">
+<h2>Mochi Banana Choco</h2>
+<div class="price">Rp 17.000</div>
+<button class="btn" onclick="addToCart('Mochi Banana Choco',17000)">Add</button>
+</div>
+</div>
+
+<div class="slide-card">
+<img src="whitechoco.jpeg">
+<div class="slide-content">
+<h2>Mochi White Choco</h2>
+<div class="price">Rp 16.000</div>
+<button class="btn" onclick="addToCart('Mochi White Choco',16000)">Add</button>
+</div>
+</div>
+
+
+<div class="slide-card">
+<img src="bobamilk.jpeg">
+<div class="slide-content">
+<h2>Mochi Boba Milk Tea</h2>
+<div class="price">Rp 20.000</div>
+<button class="btn" onclick="addToCart('Mochi Boba Milk Tea',20000)">Add</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="custom">
+
+<h1 class="title">Custom Mochi</h1>
+
+<div class="receipt">
+
+<h3>Buat Mochi Sesuai Selera 🍡</h3>
+
+<!-- RASA (BASE PRICE) -->
+<select class="input" id="rasa" onchange="calcCustomPrice()">
+<option value="">Pilih Rasa</option>
+<option value="13000">Matcha</option>
+<option value="15000">Oreo</option>
+<option value="14000">Taro</option>
+<option value="12000">Vanilla</option>
+<option value="13000">Mango</option>
+<option value="14000">Strawberry</option>
+<option value="17000">Chocolate</option>
+<option value="17000">Durian</option>
+</select>
+
+<!-- KULIT -->
+<select class="input" id="kulit" onchange="calcCustomPrice()">
+<option value="0">Warna Kulit</option>
+<option value="0">Putih Classic</option>
+<option value="1000">Pink Strawberry (+1000)</option>
+<option value="1000">Hijau Matcha (+1000)</option>
+<option value="1500">Coklat Premium (+1500)</option>
+</select>
+
+<!-- TOPPING -->
+<select class="input" id="topping" onchange="calcCustomPrice()">
+<option value="0">Topping</option>
+<option value="0">Tanpa Topping</option>
+<option value="2000">Choco Chips (+2000)</option>
+<option value="2000">Oreo Crumbs (+2000)</option>
+<option value="2500">Keju (+2500)</option>
+<option value="3000">Nutella (+3000)</option>
+</select>
+
+<div class="receipt-item">
+<span>Total Custom</span>
+<b id="customPrice">Rp 0</b>
+</div>
+
+<button class="btn" style="width:100%;" onclick="addCustom()">
+Tambah ke Keranjang
+</button>
+
+<div class="line"></div>
+
+<div id="customList"></div>
+
+</div>
+
+</section>
+<!-- CART -->
+
+<section id="cart">
+
+<h1 class="title">
+Keranjang
+</h1>
+
+<div class="receipt">
+
+<h3>
+MowChii Receipt
+</h3>
+
+<input
+type="text"
+class="input"
+placeholder="Nama Pembeli"
+id="buyer"
+>
+
+<div id="receiptItems"></div>
+
+<div class="line"></div>
+
+<div class="receipt-item">
+<span>Diskon</span>
+<span id="discountText">0%</span>
+</div>
+
+<div class="receipt-item">
+<b>Total Bayar</b>
+<b id="totalText">Rp 0</b>
+</div>
+
+<br>
+
+<button class="btn"
+style="width:100%;"
+onclick="checkoutWA()">
+Checkout WhatsApp
+</button>
+
+</div>
+</section>
+
+<!-- TESTIMONI -->
+<section id="testi">
+
+<h1 class="title">Testimoni</h1>
+
+<div class="receipt">
+
+<h3>Bagikan Pengalaman Kamu 💬</h3>
+
+<input type="text" class="input" id="namaTesti" placeholder="Nama kamu">
+
+<textarea class="input" id="isiTesti" placeholder="Tulis testimoni..." style="height:120px;resize:none;"></textarea>
+
+<button class="btn" style="width:100%;" onclick="addTestimoni()">
+Kirim Testimoni
+</button>
+
+<div class="line"></div>
+
+<div id="listTestimoni"></div>
+
+<div style="text-align:center;margin:10px 0;">
+
+
+</div>
+
+</div>
+
+</section>
+
+
+</div>
+<section id="qna">
+
+<h1 class="title">QnA</h1>
+
+<div class="receipt">
+
+<h3>Pertanyaan Umum 💬</h3>
+
+<div class="receipt-item">
+<span>Apakah mochi fresh?</span>
+<span>✔ Ya, handmade daily</span>
+</div>
+
+<div class="receipt-item">
+<span>Pengiriman?</span>
+<span>JNE / Instant</span>
+</div>
+
+<div class="receipt-item">
+<span>Bisa custom?</span>
+<span>✔ Bisa (pre-order)</span>
+</div>
+
+<div class="receipt-item">
+<span>Halal?</span>
+<span>✔ 100% Halal</span>
+</div>
+</div>
+</section>
+
+<section id="about">
+
+<h1 class="title">Tentang MowChii</h1>
+
+<div class="receipt">
+
+<h3>Luxury Mochi Brand 🍡</h3>
+
+<p style="color:#777;line-height:1.8;">
+MowChii adalah brand mochi premium dengan konsep modern aesthetic dessert.
+Kami fokus pada kualitas, rasa, dan pengalaman pelanggan berkesan.
+</p>
+
+<br>
+
+<div class="receipt-item">
+<span>Telepon</span>
+<span>+62 857-4377-8339</span>
+</div>
+
+<div class="receipt-item">
+    <span>Email</span>
+<a href="mailto:mowchiimoo@gmail.com"
+style="text-decoration:none;color:#ff4f81;font-weight:600;">
+hello@mowchii.id
+</a>
+</div>
+
+<div class="receipt-item">
+<span>Lokasi</span>
+<span>Indonesia</span>
+</div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+<p>Made with love 💖 by MowChii</p>
+</footer>
+
+<script>
+
+feather.replace();
+
+feather.replace();
+
+/* =========================
+   GLOBAL STATE
+========================= */
+
+let cart = [];
+let discount = 0;
+
+let testimoni = [
+
+{
+nama:"Nayla",
+isi:"Mochinya lembut banget, fillingnya lumer 😭💖"
+},
+
+{
+nama:"Aurel",
+isi:"Packaging lucu dan rasanya premium parah!"
+},
+
+{
+nama:"Caca",
+isi:"Baru coba sekali langsung ketagihan Mochi Lotus 😋"
+},
+
+{
+nama:"Rania",
+isi:"Fresh banget pas datang, recommended!"
+}
+
+];
+let customOrder = [];
+
+
+/* =========================
+   POPUP SYSTEM
+========================= */
+
+function showPopup(title, text){
+document.getElementById("popupTitle").innerHTML = title;
+document.getElementById("popupText").innerHTML = text;
+document.getElementById("popup").classList.add("active");
+document.getElementById("overlay").classList.add("active");
+}
+
+function closePopup(){
+document.getElementById("popup").classList.remove("active");
+document.getElementById("overlay").classList.remove("active");
+}
+
+
+/* =========================
+   CART SYSTEM
+========================= */
+
+function addToCart(name, price){
+cart.push({name, price});
+updateCart();
+
+showPopup("Berhasil 🛒", `${name} masuk ke keranjang`);
+}
+
+function claimPromo(value){
+discount = value;
+updateCart();
+
+showPopup("Promo 🎉", `Diskon ${value}% aktif`);
+}
+
+function updateCart(){
+
+const receiptItems = document.getElementById("receiptItems");
+const totalText = document.getElementById("totalText");
+const discountText = document.getElementById("discountText");
+const cartCount = document.getElementById("cartCount");
+
+receiptItems.innerHTML = "";
+
+let total = 0;
+
+cart.forEach(item => {
+total += item.price;
+
+receiptItems.innerHTML += `
+<div class="receipt-item">
+<span>${item.name}</span>
+<span>Rp ${item.price.toLocaleString()}</span>
+</div>
+`;
+});
+
+let finalTotal = total - (total * discount / 100);
+
+discountText.innerHTML = `${discount}%`;
+totalText.innerHTML = `Rp ${finalTotal.toLocaleString()}`;
+cartCount.innerHTML = cart.length;
+}
+
+
+/* =========================
+   CHECKOUT
+========================= */
+
+function checkoutWA(){
+
+const buyer = document.getElementById("buyer").value;
+
+if(buyer === ""){
+showPopup("Oops", "Isi nama dulu ✨");
+return;
+}
+
+if(cart.length === 0){
+showPopup("Kosong", "Keranjang masih kosong 🍡");
+return;
+}
+
+let total = 0;
+
+let text = `ORDER MOWCHII%0A`;
+text += `Nama: ${buyer}%0A%0A`;
+
+cart.forEach(item => {
+total += item.price;
+text += `• ${item.name} - Rp ${item.price}%0A`;
+});
+
+let finalTotal = total - (total * discount / 100);
+
+text += `%0ADiskon: ${discount}%`;
+text += `%0ATotal: Rp ${finalTotal}`;
+
+window.open(
+`https://wa.me/6285743778339?text=${text}`,
+"_blank"
+);
+}
+
+
+/* =========================
+   CUSTOM MOCHI
+========================= */
+
+function calcCustomPrice(){
+
+let rasa = parseInt(document.getElementById("rasa").value || 0);
+let kulit = parseInt(document.getElementById("kulit").value || 0);
+let topping = parseInt(document.getElementById("topping").value || 0);
+
+let total = rasa + kulit + topping;
+
+document.getElementById("customPrice").innerText =
+"Rp " + total.toLocaleString();
+}
+
+function addCustom(){
+
+let rasaEl = document.getElementById("rasa");
+let kulitEl = document.getElementById("kulit");
+let toppingEl = document.getElementById("topping");
+
+let rasaName = rasaEl.options[rasaEl.selectedIndex].text;
+let kulitName = kulitEl.options[kulitEl.selectedIndex].text;
+let toppingName = toppingEl.options[toppingEl.selectedIndex].text;
+
+let price =
+parseInt(rasaEl.value || 0) +
+parseInt(kulitEl.value || 0) +
+parseInt(toppingEl.value || 0);
+
+if(price === 0){
+showPopup("Oops", "Pilih custom dulu ✨");
+return;
+}
+
+let item = {
+name: `Custom Mochi (${rasaName})`,
+price: price,
+detail: `Kulit: ${kulitName}, Topping: ${toppingName}`
+};
+
+cart.push(item);
+customOrder.unshift(item);
+
+updateCart();
+renderCustom();
+
+showPopup("Berhasil 🍡", "Masuk keranjang Rp " + price.toLocaleString());
+}
+
+function renderCustom(){
+
+const list = document.getElementById("customList");
+list.innerHTML = "";
+
+customOrder.forEach(item => {
+list.innerHTML += `
+<div class="receipt-item" style="flex-direction:column;align-items:flex-start;">
+<b>${item.name}</b>
+<span style="color:#777">${item.detail}</span>
+<span style="color:#ff4f81;font-weight:600;">
+Rp ${item.price.toLocaleString()}
+</span>
+</div>
+`;
+});
+}
+
+
+/* =========================
+   TESTIMONI SYSTEM
+========================= */
+
+function addTestimoni(){
+
+const nama = document.getElementById("namaTesti");
+const isi = document.getElementById("isiTesti");
+
+if(nama.value === "" || isi.value === ""){
+showPopup("Oops", "Isi dulu semuanya ✨");
+return;
+}
+
+testimoni.unshift({
+nama: nama.value,
+isi: isi.value
+});
+
+nama.value = "";
+isi.value = "";
+
+renderTestimoni();
+}
+
+function renderTestimoni(){
+
+const list = document.getElementById("listTestimoni");
+
+if(!list) return;
+
+list.innerHTML = "";
+
+testimoni.forEach(t => {
+list.innerHTML += `
+<div class="receipt-item" style="flex-direction:column;align-items:flex-start;">
+<b>${t.nama}</b>
+<span style="color:#777">${t.isi}</span>
+</div>
+`;
+});
+}
+
+
+/* =========================
+   UTIL
+========================= */
+
+function scrollMenu(){
+document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+}
+
+renderTestimoni();
+
+</script>
+
+</body>
+</html>
